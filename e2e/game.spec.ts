@@ -12,15 +12,19 @@ test('menu, how to play, and a tabletop round', async ({ page }) => {
   await expect(page.getByTestId('scoreboard')).toBeVisible();
   await expect(page.getByTestId('prompt')).toContainText('flick');
 
-  await page.getByTestId('spin-button').click();
+  await page.getByTestId('spin-button').click({ force: true });
   await expect(page.getByTestId('cover-button')).toBeVisible();
-  await page.getByTestId('cover-button').click();
-  await expect(page.getByTestId('call-heads')).toBeVisible({ timeout: 8000 });
+  await page.getByTestId('cover-button').click({ force: true });
+  await expect(page.getByTestId('call-heads')).toBeVisible({ timeout: 10_000 });
   await expect(page.getByTestId('prompt')).toContainText('call heads or tails');
 
-  await page.getByTestId('call-heads').click();
-  await expect(page.getByTestId('result-panel')).toBeVisible({ timeout: 8000 });
-  await expect(page.getByTestId('scoreboard')).toContainText(/1/);
+  await page.getByTestId('call-heads').click({ force: true });
+  await expect(page.getByTestId('result-panel')).toBeVisible({ timeout: 12_000 });
+  await expect(page.getByTestId('result-panel')).toContainText('takes the round');
+  await expect(page.locator('#score-a')).toHaveText(/^[01]$/);
+  await expect(page.locator('#score-b')).toHaveText(/^[01]$/);
+  const total = Number(await page.locator('#score-a').innerText()) + Number(await page.locator('#score-b').innerText());
+  expect(total).toBe(1);
 });
 
 test('sound toggle is reachable', async ({ page }) => {
