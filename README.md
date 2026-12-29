@@ -15,6 +15,12 @@ Default mode is tabletop Zwepe:
 
 The outcome is simulated and locked when the coin is spun, before the opponent predicts.
 
+## Live site
+
+GitHub Pages: https://telmon95.github.io/Zwepe/
+
+Visit counts go to the GoatCounter dashboard at https://telmon95.goatcounter.com. The counter skips localhost.
+
 ## Develop
 
 ```bash

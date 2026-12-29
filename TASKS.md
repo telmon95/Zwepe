@@ -10,3 +10,4 @@
 | Unit + Playwright | QA | Done | Playable build | Tests pass; concealment rechecked |
 | Detailed hand model | Graphics | Later | Cover mechanic | After MVP feel is approved |
 | Township environment pass | Culture | Later | Core gameplay | After MVP |
+| GitHub Pages + GoatCounter | DevOps | In progress | Playable build | Live Pages URL and counter script |

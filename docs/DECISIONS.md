@@ -24,6 +24,12 @@ Reason: official currency designs should not be copied into game textures. Motif
 
 Reason: the opponent must not be able to influence the result. Simulating at flick time is stricter than waiting until reveal.
 
+## GitHub Pages and GoatCounter
+
+Reason: the project asked for a public static host and lightweight visit counts. Pages serves the Vite build. GoatCounter uses the existing `telmon95` site code, skips localhost, and sets no cookies.
+
+Alternative: keep the game local-only. That would not meet the hosting request.
+
 ## Cloud agent orchestration
 
 This environment can launch Cursor subagents (`CreateAgent`) and specialised reviewers. It does not install a six-role Cursor IDE agent roster by itself. Agent briefs live in `.cursor/agents/` and `AGENTS.md`. Independent QA is run against the built game rather than treating implementation as self-approved.

@@ -9,7 +9,17 @@
       content="Zwepe — a mobile-first cultural recreation of the traditional South African township coin game."
     />
     <title>Zwepe</title>
+    <link rel="canonical" href="https://telmon95.github.io/Zwepe/" />
     <link rel="icon" href="./favicon.svg" />
+    <script>
+      if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+        var goatcounter = document.createElement('script');
+        goatcounter.async = true;
+        goatcounter.src = 'https://gc.zgo.at/count.js';
+        goatcounter.setAttribute('data-goatcounter', 'https://telmon95.goatcounter.com/count');
+        document.head.appendChild(goatcounter);
+      }
+    </script>
   </head>
   <body>
     <div id="app">
@@ -39,6 +49,7 @@
           <button type="button" id="btn-settings" data-testid="open-settings">Match settings</button>
         </div>
         <p class="fine">Cultural recreation only. No betting, no cash, no real-money play.</p>
+        <p class="fine">Visit counts use GoatCounter. No cookies.</p>
       </section>
 
       <section class="panel sheet" id="how" hidden data-testid="how-panel">

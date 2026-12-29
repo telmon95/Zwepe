@@ -24,3 +24,4 @@
 ## Outstanding
 
 - Richer hand animation and township environment after the core loop is accepted.
+- GitHub Pages hosting and GoatCounter visit counts.

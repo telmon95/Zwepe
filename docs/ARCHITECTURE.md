@@ -15,7 +15,7 @@ Three systems stay separate:
 | Rapier | Deferred. A single coin on a table does not need a WASM rigid-body engine for the MVP. Custom physics is smaller and easier to lock before prediction. |
 | HTML/CSS UI | Kept. |
 | Vitest + Playwright | Kept. |
-| GitHub Pages | Supported by `base: './'`. Not deployed from this change. |
+| GitHub Pages | Deployed from `.github/workflows/pages.yml`. Vite uses `base: './'` so the project site works at `/Zwepe/`. |
 
 ## Fairness
 
