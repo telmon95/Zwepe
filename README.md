@@ -17,7 +17,9 @@ The outcome is simulated and locked when the coin is spun, before the opponent p
 
 ## Live site
 
-GitHub Pages: https://telmon95.github.io/Zwepe/
+Intended GitHub Pages URL: https://telmon95.github.io/Zwepe/
+
+The deploy workflow is `.github/workflows/pages.yml`. The repository still needs Pages enabled once: Settings → Pages → Source → GitHub Actions. Then run **Deploy GitHub Pages**.
 
 Visit counts go to the GoatCounter dashboard at https://telmon95.goatcounter.com. The counter skips localhost.
 
