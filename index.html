@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1c1410" />
+    <meta
+      name="description"
+      content="Zwepe — a mobile-first cultural recreation of the traditional South African township coin game."
+    />
+    <title>Zwepe</title>
+    <link rel="icon" href="./favicon.svg" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="stage" aria-label="Zwepe playing surface"></canvas>
+
+      <header class="topbar" id="topbar" hidden>
+        <button type="button" class="ghost" id="btn-menu" data-testid="back-menu">Menu</button>
+        <div class="scoreboard" data-testid="scoreboard">
+          <div><span id="name-a">Player A</span> <strong id="score-a">0</strong></div>
+          <div class="round-label" id="round-label">Round 1</div>
+          <div><strong id="score-b">0</strong> <span id="name-b">Player B</span></div>
+        </div>
+        <button type="button" class="ghost" id="btn-sound" data-testid="sound-toggle">Sound on</button>
+      </header>
+
+      <section class="panel menu" id="menu" data-testid="main-menu">
+        <p class="eyebrow">A township coin game</p>
+        <h1>Zwepe</h1>
+        <p class="lede">
+          Spin the coin. Cover it with your palm. Your opponent calls heads or tails.
+          The spinner never changes the result after the cover.
+        </p>
+        <div class="stack">
+          <button type="button" class="primary" id="btn-local" data-testid="play-local">Local two-player</button>
+          <button type="button" class="primary alt" id="btn-cpu" data-testid="play-cpu">Play the computer</button>
+          <button type="button" id="btn-how" data-testid="how-to-play">How to play</button>
+          <button type="button" id="btn-settings" data-testid="open-settings">Match settings</button>
+        </div>
+        <p class="fine">Cultural recreation only. No betting, no cash, no real-money play.</p>
+      </section>
+
+      <section class="panel sheet" id="how" hidden data-testid="how-panel">
+        <h2>How to play</h2>
+        <ol>
+          <li>The spinner stands the coin on its edge and flicks it.</li>
+          <li>The same player covers the spinning coin with a palm.</li>
+          <li>The opponent calls heads or tails while the coin is hidden.</li>
+          <li>The palm lifts. The upward face decides the round.</li>
+          <li>A correct call scores. Then the other player spins.</li>
+        </ol>
+        <p>Heads is the emblem side. Tails is the animal, flower, or whale side. Coin art is original and stylised, not a copy of official currency.</p>
+        <button type="button" class="primary" id="btn-how-close">Back</button>
+      </section>
+
+      <section class="panel sheet" id="settings" hidden data-testid="settings-panel">
+        <h2>Match settings</h2>
+        <label>Mode
+          <select id="set-mode" data-testid="set-mode">
+            <option value="tabletop">Tabletop cover</option>
+            <option value="natural">Natural settle</option>
+            <option value="air">Classic air toss</option>
+          </select>
+        </label>
+        <label>Match length
+          <select id="set-bestof" data-testid="set-bestof">
+            <option value="1">Sudden death</option>
+            <option value="3" selected>Best of 3</option>
+            <option value="5">Best of 5</option>
+            <option value="7">Best of 7</option>
+          </select>
+        </label>
+        <label>Coin
+          <select id="set-coin">
+            <option value="R1">R1</option>
+            <option value="R2" selected>R2</option>
+            <option value="R5">R5</option>
+          </select>
+        </label>
+        <label>Coin series
+          <select id="set-series">
+            <option value="classic" selected>Classic 1990s–2000s</option>
+            <option value="fourth">2023 fourth series</option>
+          </select>
+        </label>
+        <label>Surface
+          <select id="set-surface">
+            <option value="concrete" selected>Concrete stoep</option>
+            <option value="desk">School desk</option>
+            <option value="counter">Shop counter</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" id="set-slam" /> Slam-only flick</label>
+        <button type="button" class="primary" id="btn-settings-close">Save</button>
+      </section>
+
+      <section class="hud" id="hud" hidden>
+        <p class="prompt" id="prompt" data-testid="prompt">Stand the coin and flick.</p>
+        <p class="foul" id="foul" hidden></p>
+        <div class="actions" id="actions">
+          <button type="button" class="primary" id="btn-spin" data-testid="spin-button">Flick coin</button>
+          <button type="button" class="primary" id="btn-cover" data-testid="cover-button" hidden>Cover with palm</button>
+          <button type="button" class="call heads" id="btn-heads" data-testid="call-heads" hidden>Heads</button>
+          <button type="button" class="call tails" id="btn-tails" data-testid="call-tails" hidden>Tails</button>
+          <button type="button" class="primary" id="btn-next" data-testid="next-round" hidden>Next round</button>
+          <button type="button" class="primary" id="btn-again" data-testid="play-again" hidden>Play again</button>
+        </div>
+        <p class="hint" id="hint">Swipe across the coin to flick, or use the button. Cover before it falls.</p>
+      </section>
+
+      <section class="panel sheet" id="result" hidden data-testid="result-panel">
+        <h2 id="result-title">Round over</h2>
+        <p id="result-body"></p>
+        <button type="button" class="primary" id="btn-result-next">Continue</button>
+      </section>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
