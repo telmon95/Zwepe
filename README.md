@@ -19,7 +19,7 @@ The outcome is simulated and locked when the coin is spun, before the opponent p
 
 GitHub Pages: https://telmon95.github.io/Zwepe/
 
-Deploys run from `.github/workflows/pages.yml` when this branch or `main` is pushed.
+Deploys run from `.github/workflows/pages.yml` when `main` is pushed.
 
 Visit counts go to the GoatCounter dashboard at https://telmon95.goatcounter.com. The counter skips localhost.
 
@@ -41,7 +41,7 @@ npm run test:e2e
 
 TypeScript, Vite, Three.js, custom coin physics, Vitest, Playwright.
 
-Coin geometry, surfaces, the placeholder palm, and sounds are generated in code. See `docs/ASSET_MANIFEST.md`.
+Coin geometry, surfaces, the covering hand, and sounds are generated in code. See `docs/ASSET_MANIFEST.md`.
 
 ## Docs
 

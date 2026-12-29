@@ -31,7 +31,7 @@ If the coin settles before it is covered, the round is void and replayed.
 - Optional slam-only flick
 - Coin: R1, R2, or R5
 - Series: classic 1990s–2000s, or 2023 fourth decimal series
-- Surface: concrete stoep, school desk, shop counter
+- Surface: concrete stoep, school desk, shop counter, simple table
 
 Regional play varies. These options are house rules, not a claim that every township plays identically.
 

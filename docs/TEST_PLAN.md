@@ -27,5 +27,6 @@
 ## Manual
 
 - Swipe to flick
-- Palm covers the coin
+- Palm covers the coin and the face stays hidden
+- Simple table surface can be selected
 - Computer opponent can spin, cover, and call

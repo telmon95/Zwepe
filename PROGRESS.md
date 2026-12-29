@@ -4,18 +4,19 @@
 
 - Empty repo inspected; Vite, TypeScript, Three.js chosen; Rapier deferred.
 - Tabletop Zwepe loop with locked outcomes, palm cover, prediction, scoring.
-- Procedural coins, surfaces, placeholder palm, Web Audio effects.
+- Procedural coins, surfaces, covering hand, Web Audio effects.
 - Local two-player and computer opponent.
 
 ## Current
 
-- MVP playable. Independent QA found the palm did not hide the coin; that concealment bug is fixed and rechecked on desktop and mobile.
+- Jointed 3D covering hand, coin stays under the palm until reveal, simple table surface.
 
 ## Test results
 
 - `npm test`: 13 unit tests passed
 - `npm run build`: passed
 - Playwright: 4 tests passed (desktop and mobile)
+- Browser check: 3D palm covers the coin, reveal shows the locked face, simple table selectable on desktop and mobile
 
 ## Blockers
 
@@ -23,5 +24,5 @@
 
 ## Outstanding
 
-- Richer hand animation and township environment after the core loop is accepted.
-- Confirm the GitHub Pages deploy is live.
+- Township environment art after the core loop is accepted.
+- GitHub Pages deploys from `main` after merge.

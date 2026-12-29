@@ -6,7 +6,7 @@ export type CoinDenomination = 'R1' | 'R2' | 'R5';
 
 export type CoinSeries = 'classic' | 'fourth';
 
-export type SurfaceKind = 'concrete' | 'desk' | 'counter';
+export type SurfaceKind = 'concrete' | 'desk' | 'counter' | 'table';
 
 export type PlayerKind = 'human' | 'cpu';
 

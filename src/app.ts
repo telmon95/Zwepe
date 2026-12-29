@@ -42,6 +42,7 @@ export class ZwepeApp {
   private animStart = 0;
   private covering = 0;
   private revealing = 0;
+  private revealLocked = false;
   private lastFrame = 0;
   private cpuTimer = 0;
   private resultTimer = 0;
@@ -200,6 +201,7 @@ export class ZwepeApp {
     this.sound.click();
     if (this.engine.snapshot().phase === 'revealing') {
       this.revealing = 0.001;
+      this.revealLocked = false;
       this.sound.reveal();
     }
     this.syncHud();
@@ -213,6 +215,7 @@ export class ZwepeApp {
     this.scene.resetCoin();
     this.covering = 0;
     this.revealing = 0;
+    this.revealLocked = false;
     show($('result'), false);
     this.syncHud();
     this.queueCpu();
@@ -267,6 +270,7 @@ export class ZwepeApp {
         const face: Face = rng() > 0.5 ? 'heads' : 'tails';
         this.engine?.predict(face);
         this.revealing = 0.001;
+        this.revealLocked = false;
         this.sound.reveal();
         this.syncHud();
       }, 800);
@@ -300,6 +304,7 @@ export class ZwepeApp {
         } else {
           this.engine.onSpinAnimationComplete();
           this.revealing = 0.001;
+          this.revealLocked = false;
           this.sound.impact();
         }
         this.syncHud();
@@ -308,11 +313,16 @@ export class ZwepeApp {
     }
 
     if (snap.phase === 'covering') {
-      this.covering = Math.min(1, this.covering + dt * 2.4);
+      this.covering = Math.min(1, this.covering + dt * 2.2);
       this.scene.setCover(this.covering);
-      this.scene.setCoinVisible(this.covering < 0.45);
+      if (outcome && this.covering < 0.62) {
+        const t = (now - this.animStart) / 1000;
+        const sampleTime = Math.min(t, Math.max(0, outcome.duration - 0.08));
+        this.scene.applySample({ ...sampleAt(outcome, sampleTime), settled: false }, null);
+      } else if (snap.locked) {
+        this.scene.settleCoin(snap.locked.face);
+      }
       if (this.covering >= 1) {
-        this.scene.setCoinVisible(false);
         this.engine.finishCover();
         this.syncHud();
         this.queueCpu();
@@ -321,21 +331,22 @@ export class ZwepeApp {
 
     if (snap.phase === 'predicting') {
       this.scene.setCover(1);
-      this.scene.setCoinVisible(false);
+      if (snap.locked) this.scene.settleCoin(snap.locked.face);
     }
 
     if (snap.phase === 'revealing') {
-      this.revealing = Math.min(1, this.revealing + dt * 1.6);
+      this.revealing = Math.min(1, this.revealing + dt * 1.5);
       if (snap.config.mode === 'tabletop') {
         this.scene.setCover(1 - this.revealing);
-        this.scene.setCoinVisible(this.revealing > 0.35);
       }
-      if (outcome) {
+      if (snap.locked) {
+        this.scene.settleCoin(snap.locked.face);
+      } else if (outcome) {
         const last = outcome.samples[outcome.samples.length - 1]!;
-        this.scene.applySample({ ...last, settled: true }, snap.locked?.face ?? null);
+        this.scene.applySample({ ...last, settled: true }, null);
       }
-      if (this.revealing >= 1) {
-        this.scene.setCoinVisible(true);
+      if (this.revealing >= 1 && !this.revealLocked) {
+        this.revealLocked = true;
         this.engine.finishReveal();
         this.syncHud();
         window.clearTimeout(this.resultTimer);
