@@ -1,3 +1,4 @@
+import * as THREE from 'three';
 import type { CoinSpec } from '../physics/coinCatalog';
 import type { SurfaceKind } from '../core/types';
 
@@ -25,6 +26,114 @@ function noise(ctx: CanvasRenderingContext2D, size: number, alpha: number, tint:
   ctx.globalAlpha = 1;
 }
 
+export function makeSkinMaps(): { dorsal: THREE.CanvasTexture; palmar: THREE.CanvasTexture; bump: THREE.CanvasTexture } {
+  const dorsal = paintSkin('#7a5342', '#5a3a2c', '#9a6a52', false);
+  const palmar = paintSkin('#8d6450', '#6a4638', '#c9a08a', true);
+  const bumpCanvas = canvas(256);
+  bumpCanvas.ctx.fillStyle = '#808080';
+  bumpCanvas.ctx.fillRect(0, 0, 256, 256);
+  const bumpImage = bumpCanvas.ctx.getImageData(0, 0, 256, 256);
+  for (let i = 0; i < bumpImage.data.length; i += 4) {
+    const n = 118 + ((Math.random() * 28) | 0);
+    bumpImage.data[i] = n;
+    bumpImage.data[i + 1] = n;
+    bumpImage.data[i + 2] = n;
+  }
+  bumpCanvas.ctx.putImageData(bumpImage, 0, 0);
+  const bump = new THREE.CanvasTexture(bumpCanvas.canvas);
+  bump.wrapS = THREE.RepeatWrapping;
+  bump.wrapT = THREE.RepeatWrapping;
+  bump.repeat.set(6, 8);
+  return {
+    dorsal: skinTexture(dorsal),
+    palmar: skinTexture(palmar),
+    bump,
+  };
+}
+
+function skinTexture(source: HTMLCanvasElement): THREE.CanvasTexture {
+  const texture = new THREE.CanvasTexture(source);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.wrapT = THREE.RepeatWrapping;
+  texture.anisotropy = 4;
+  return texture;
+}
+
+function paintSkin(base: string, shadow: string, highlight: string, palmar: boolean): HTMLCanvasElement {
+  const size = 512;
+  const { canvas: el, ctx } = canvas(size);
+  ctx.fillStyle = base;
+  ctx.fillRect(0, 0, size, size);
+  const image = ctx.getImageData(0, 0, size, size);
+  for (let y = 0; y < size; y += 1) {
+    for (let x = 0; x < size; x += 1) {
+      const i = (y * size + x) * 4;
+      const mottling = Math.sin(x * 0.037 + y * 0.021) * 7 + Math.sin(x * 0.011 - y * 0.029) * 5;
+      const pore = ((Math.random() - 0.5) * 10);
+      image.data[i] = clampByte(image.data[i]! + mottling + pore);
+      image.data[i + 1] = clampByte(image.data[i + 1]! + mottling * 0.72 + pore * 0.7);
+      image.data[i + 2] = clampByte(image.data[i + 2]! + mottling * 0.48 + pore * 0.45);
+    }
+  }
+  ctx.putImageData(image, 0, 0);
+  if (palmar) {
+    ctx.strokeStyle = 'rgba(78,42,32,0.2)';
+    ctx.lineWidth = 2.1;
+    ctx.beginPath();
+    ctx.moveTo(64, 118);
+    ctx.quadraticCurveTo(250, 168, 438, 102);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(86, 258);
+    ctx.quadraticCurveTo(262, 214, 446, 276);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(118, 372);
+    ctx.quadraticCurveTo(274, 332, 418, 394);
+    ctx.stroke();
+  } else {
+    ctx.strokeStyle = 'rgba(62,78,92,0.12)';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(90, 40);
+    ctx.quadraticCurveTo(140, 180, 120, 340);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(250, 30);
+    ctx.quadraticCurveTo(230, 190, 270, 360);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(390, 50);
+    ctx.quadraticCurveTo(360, 200, 400, 350);
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(48,28,20,0.1)';
+    ctx.lineWidth = 1.1;
+    for (let i = 0; i < 18; i += 1) {
+      const y = 70 + i * 22;
+      ctx.beginPath();
+      ctx.moveTo(40, y);
+      ctx.quadraticCurveTo(250, y + ((i % 2) * 8 - 4), 470, y + 2);
+      ctx.stroke();
+    }
+  }
+  ctx.fillStyle = highlight;
+  ctx.globalAlpha = 0.12;
+  ctx.beginPath();
+  ctx.ellipse(size * 0.4, size * 0.3, 150, 96, -0.35, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = shadow;
+  ctx.globalAlpha = 0.1;
+  ctx.fillRect(0, size * 0.74, size, size * 0.26);
+  ctx.globalAlpha = 1;
+  return el;
+}
+
+function clampByte(value: number): number {
+  return Math.max(0, Math.min(255, value | 0));
+}
+
 export function makeSurfaceTexture(kind: SurfaceKind): HTMLCanvasElement {
   const size = 512;
   const { canvas: el, ctx } = canvas(size);
@@ -43,12 +152,27 @@ export function makeSurfaceTexture(kind: SurfaceKind): HTMLCanvasElement {
     ctx.fillStyle = '#8a5a32';
     ctx.fillRect(0, 0, size, size);
     for (let y = 0; y < size; y += 7) {
-      ctx.fillStyle = y % 14 === 0 ? '#7a4c28' : '#946338';
+      ctx.fillStyle = y % 14 === 0 ? '#7a4c28' : '#b07848';
       ctx.fillRect(0, y, size, 6);
     }
     noise(ctx, size, 0.08, '#5a381c');
     ctx.strokeStyle = 'rgba(40,22,10,0.25)';
     ctx.strokeRect(18, 18, size - 36, size - 36);
+  } else if (kind === 'table') {
+    ctx.fillStyle = '#b5814a';
+    ctx.fillRect(0, 0, size, size);
+    for (let y = 0; y < size; y += 2) {
+      const wave = Math.sin(y * 0.02) * 6 + Math.sin(y * 0.007) * 12;
+      ctx.strokeStyle = y % 28 < 10 ? 'rgba(122,74,36,0.16)' : 'rgba(210,160,100,0.12)';
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.bezierCurveTo(size * 0.3, y + wave * 0.2, size * 0.7, y - wave * 0.15, size, y + wave * 0.05);
+      ctx.stroke();
+    }
+    noise(ctx, size, 0.05, '#6a3e1e');
+    ctx.strokeStyle = 'rgba(70,40,18,0.28)';
+    ctx.lineWidth = 8;
+    ctx.strokeRect(10, 10, size - 20, size - 20);
   } else {
     ctx.fillStyle = '#c4b49a';
     ctx.fillRect(0, 0, size, size);

@@ -6,8 +6,8 @@ No third-party models, textures, or audio files are shipped in this MVP.
 | --- | --- | --- | --- | --- |
 | Coin geometry | generated in `src/rendering/scene.ts` | Procedural cylinder | Project original | R1/R2/R5 play pieces |
 | Coin faces | generated in `src/rendering/textures.ts` | Procedural canvas | Project original | Heads/tails readability |
-| Surfaces | generated in `src/rendering/textures.ts` | Procedural canvas | Project original | Concrete, desk, counter |
-| Palm | generated in `src/rendering/handMesh.ts` | Procedural meshes | Project original | Cover and reveal |
+| Surfaces | generated in `src/rendering/textures.ts` | Procedural canvas | Project original | Concrete, desk, counter, simple table |
+| Hand | generated in `src/rendering/handMesh.ts` | Procedural lofted palm, jointed fingers, thumb, nails | Project original | Cover and reveal |
 | Stoep backdrop | generated in `src/rendering/scene.ts` | Procedural planes | Project original | Temporary environment |
 | Sound effects | generated in `src/audio/sfx.ts` | Web Audio oscillators/noise | Project original | Spin, impact, palm, reveal, UI |
 | Favicon | `public/favicon.svg` | Project original | Project original | Browser tab |
